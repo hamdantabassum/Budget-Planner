@@ -1,0 +1,435 @@
+:root {
+
+  --bg: #f3f6ff;
+
+  --white: #ffffff;
+
+  --blue: #4f73ff;
+
+  --blue-dark: #2c4bd6;
+
+  --text: #1d263b;
+
+  --muted: #6f7a93;
+
+  --danger: #ea5455;
+
+  --card: rgba(255, 255, 255, 0.96);
+
+  --border: #e3e9ff;
+
+}
+
+
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  font-family: Inter, system-ui, sans-serif;
+
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fbff 100%);
+
+  color: var(--text);
+
+}
+
+
+
+.container {
+
+  width: min(1120px, calc(100% - 2rem));
+
+  margin: 0 auto;
+
+  padding: 2rem 0 4rem;
+
+}
+
+
+
+.hero {
+
+  text-align: center;
+
+  margin-bottom: 2rem;
+
+}
+
+
+
+.hero h1 {
+
+  margin: 0;
+
+  font-size: clamp(2rem, 3vw, 3rem);
+
+}
+
+
+
+.hero p {
+
+  color: var(--muted);
+
+  margin-top: 0.75rem;
+
+  max-width: 32rem;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+}
+
+
+
+.controls-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 1.75rem;
+
+  margin-bottom: 1.75rem;
+
+}
+
+
+
+.card,
+
+.summary-card,
+
+.expense-list-card {
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  box-shadow: 0 20px 55px rgba(76, 109, 255, 0.08);
+
+  padding: 1.75rem;
+
+}
+
+
+
+.card h2,
+
+.expense-list-card h2 {
+
+  margin-top: 0;
+
+  margin-bottom: 1.25rem;
+
+  font-size: 1.15rem;
+
+}
+
+
+
+.card form {
+
+  display: grid;
+
+  gap: 1rem;
+
+}
+
+
+
+input[type="number"],
+
+input[type="text"] {
+
+  width: 100%;
+
+  border: 1px solid #d8e2ff;
+
+  border-radius: 12px;
+
+  padding: 0.95rem 1rem;
+
+  font-size: 0.98rem;
+
+  color: var(--text);
+
+  background: #ffffff;
+
+}
+
+
+
+input::placeholder {
+
+  color: var(--muted);
+
+}
+
+
+
+.btn {
+
+  border: none;
+
+  cursor: pointer;
+
+  background: var(--blue);
+
+  color: white;
+
+  padding: 0.95rem 1rem;
+
+  border-radius: 12px;
+
+  font-size: 1rem;
+
+  transition: background 0.2s ease;
+
+}
+
+
+
+.btn:hover {
+
+  background: var(--blue-dark);
+
+}
+
+
+
+.summary-card {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 1rem;
+
+  align-items: stretch;
+
+  margin-bottom: 1.75rem;
+
+  color: white;
+
+  background: var(--blue);
+
+}
+
+
+
+.summary-card div {
+
+  background: transparent;
+
+  padding: 1.35rem 1.25rem;
+
+  border-radius: 16px;
+
+  text-align: center;
+
+  border: 1px solid rgba(255,255,255,0.18);
+
+}
+
+
+
+.summary-card h3 {
+
+  margin: 0;
+
+  font-size: 0.95rem;
+
+  color: rgba(255,255,255,0.85);
+
+}
+
+
+
+.summary-card p {
+
+  margin: 0.75rem 0 0;
+
+  font-size: 1.75rem;
+
+  font-weight: 700;
+
+}
+
+
+
+.expense-list-card ul {
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+
+}
+
+
+
+.expense-item {
+
+  display: grid;
+
+  grid-template-columns: 1fr auto auto;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1rem 0;
+
+  border-bottom: 1px solid #eef3ff;
+
+}
+
+
+
+.expense-item:last-child {
+
+  border-bottom: none;
+
+}
+
+
+
+.expense-meta {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.9rem;
+
+}
+
+
+
+.expense-color {
+
+  width: 4px;
+
+  height: 36px;
+
+  background: var(--blue);
+
+  border-radius: 999px;
+
+}
+
+
+
+.expense-name {
+
+  margin: 0;
+
+  font-size: 1rem;
+
+  color: var(--text);
+
+}
+
+
+
+.expense-cost {
+
+  margin: 0;
+
+  font-weight: 700;
+
+  color: var(--text);
+
+}
+
+
+
+.btn-icon {
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  cursor: pointer;
+
+  padding: 0.35rem;
+
+  border-radius: 10px;
+
+}
+
+
+
+.btn-icon:hover {
+
+  background: rgba(79, 115, 255, 0.12);
+
+  color: var(--blue-dark);
+
+}
+
+
+
+@media (max-width: 800px) {
+
+  .controls-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .summary-card {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+
+
+@media (max-width: 520px) {
+
+  .container {
+
+    padding: 1rem 0 3rem;
+
+  }
+
+  .card,
+
+  .summary-card,
+
+  .expense-list-card {
+
+    padding: 1.25rem;
+
+  }
+
+}
